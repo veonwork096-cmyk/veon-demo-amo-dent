@@ -1,0 +1,322 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CallMenu from "../components/CallMenu.astro";
+import CallButton from "../components/CallButton.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Week from "../components/Week.astro";
+import Icon from "../components/Icon.astro";
+import { branches, days, daysLong, instagram, facebook, DAY_START, DAY_END, fmt } from "../data/clinic";
+
+const title = "Стоматологія AmoDent, Ужгород — імплантація, вініри, брекети";
+const description = "Три відділення AmoDent в Ужгороді: Капушанська, Оноківська, Затишна. Імплантація, складні випадки, вініри, брекети, Kids Dent. Графік і телефони.";
+const note = "Розділ у розробці";
+
+// JSON-LD: only facts from veon/client.json. No aggregateRating (third-party rating, concept.md «SEO главной»).
+const dayIds = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#amodent",
+      name: "AmoDent",
+      description: "Мережа стоматологічних клінік в Ужгороді",
+      sameAs: [instagram, facebook, "https://www.facebook.com/profile.php?id=61577763772940"],
+    },
+    ...branches.map((b) => ({
+      "@type": "Dentist",
+      name: `AmoDent, ${b.addressLine.replace(/^вул\. /, "вул. ")}`,
+      parentOrganization: { "@id": "#amodent" },
+      telephone: b.phone,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: b.addressLine,
+        addressLocality: "Ужгород",
+        addressRegion: "Закарпатська область",
+        addressCountry: "UA",
+      },
+      openingHoursSpecification: b.week.flatMap((d, i) =>
+        d ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${dayIds[i]}`, opens: hhmm(d[0]), closes: hhmm(d[1]) }] : [],
+      ),
+    })),
+  ],
+};
+const branchData = branches.map((b) => ({ id: b.id, week: b.week }));
+
+const situations = [
+  {
+    title: "Втратили зуби або складний випадок",
+    size: "wide",
+    items: [
+      { name: "Імплантація", what: "Відновлення втрачених зубів на імплантатах." },
+      { name: "Тотальна реабілітація та протезування", what: "Повне відновлення зубів у складних випадках.", doctor: "Руденко Михайло Юрійович, головний лікар" },
+    ],
+  },
+  {
+    title: "Хочу іншу усмішку",
+    size: "mid",
+    items: [
+      { name: "Вініри", what: "Форма і колір передніх зубів." },
+      { name: "Брекети та ортодонтія", what: "Вирівнювання зубів для дітей, підлітків і дорослих.", doctor: "Оксана Василівна" },
+      { name: "Професійна гігієна", what: "Чищення та огляд, з яких починається догляд.", doctor: "Марія Іванівна" },
+    ],
+  },
+  {
+    title: "Лікування і профілактика",
+    size: "narrow",
+    items: [
+      { name: "Терапія та ендодонтія", what: "Лікування зубів і каналів, щоб зберегти свій зуб.", doctor: "Оксана Вікторівна, Марія Іванівна" },
+      { name: "Пародонтологія", what: "Здоров’я ясен і тканин навколо зуба.", doctor: "Руденко Людмила Іванівна" },
+    ],
+  },
+] as const;
+
+const doctors = [
+  { name: "Руденко Михайло Юрійович", role: "Головний лікар. Складні випадки, тотальна реабілітація та протезування" },
+  { name: "Руденко Людмила Іванівна", role: "Пародонтолог" },
+  { name: "Марія Іванівна", role: "Терапевт, професійна гігієна" },
+  { name: "Оксана Вікторівна", role: "Ендодонтія" },
+  { name: "Оксана Василівна", role: "Ортодонтія" },
+  { name: "Наталя Валеріївна", role: "Дитячий лікар, Kids Dent" },
+];
+
+const motifs = ["уважність", "пояснення кожного етапу", "комфорт для тих, хто боїться", "швидка злагоджена робота", "повне відновлення зубів"];
+---
+<Base lang="uk" title={title} description={description} rec="R-007">
+  <script slot="head" type="application/ld+json" data-rec="R-007" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+
+  <!-- 1. Перший екран: «Тиждень AmoDent» -->
+  <Section id="start" rec="R-001,R-002" class="hero">
+    <div class="container hero__inner">
+      <div class="hero__intro">
+        <h1 class="hero__title">Мережа стоматологічних клінік AmoDent в Ужгороді</h1>
+        <div class="hero__side">
+          <p class="hero__lead">Відновлюємо усмішки навіть у складних випадках. Три відділення, вузькопрофільні лікарі на чолі з головним лікарем.</p>
+          <div class="hero__actions">
+            <CallButton rec="R-002" />
+            <a class="btn btn--ghost" href={instagram} target="_blank" rel="noopener">Написати в Direct<span class="visually-hidden"> (Instagram, нова вкладка)</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="board" data-board>
+        <p class="board__caption" id="board-caption">
+          <span class="board__caption-wide">Тиждень AmoDent</span>
+          <span class="board__caption-today" data-today-label>Графік відділень</span>
+        </p>
+        <div class="board__days" aria-hidden="true">
+          {days.map((d, i) => <span class="board__day" data-day={i}>{d}</span>)}
+        </div>
+        <ul class="board__rows" aria-labelledby="board-caption">
+          {branches.map((b, i) => (
+            <li class="board__row">
+              <div class="board__place">
+                <p class="board__street">{b.street}, {b.house}</p>
+                <p class="status" data-status={b.id}>{b.scheduleText}</p>
+                <p class="visually-hidden">Графік: {b.scheduleText}.</p>
+              </div>
+              <Week week={b.week} class="board__week" />
+              <div class="today" data-today={b.id} aria-hidden="true">
+                <span class="today__track">
+                  <span class="today__bar"></span>
+                  <span class="nowline" data-now="day"><span class="nowline__rail"></span></span>
+                </span>
+              </div>
+              <div class="board__call">
+                <a class="board__phone" href={`tel:${b.phone}`}>{b.phoneDisplay}</a>
+                <a class="btn btn--primary board__btn" href={`tel:${b.phone}`}>
+                  <Icon name="phone" size={20} /><span class="board__btn-label">Подзвонити<span class="visually-hidden">: {b.street}, {b.house}</span></span><span class="board__btn-num">{b.phoneDisplay}</span>
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <span class="nowline nowline--board" data-now="week" aria-hidden="true"><span class="nowline__rail"><span class="nowline__label" data-now-label></span></span></span>
+        <details class="board__more">
+          <summary>Графік на тиждень</summary>
+          <table class="plan">
+            <caption class="visually-hidden">Графік відділень AmoDent на тиждень</caption>
+            <thead><tr><th scope="col">День</th>{branches.map((b) => <th scope="col">{b.street}</th>)}</tr></thead>
+            <tbody>
+              {days.map((d, i) => (
+                <tr data-day={i}>
+                  <th scope="row"><abbr title={daysLong[i]}>{d}</abbr></th>
+                  {branches.map((b) => { const x = b.week[i]; return <td>{x ? `${fmt(x[0])}–${fmt(x[1])}` : "вихідний"}</td>; })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      </div>
+
+      <div class="hero__foot">
+        <p class="hero__rating"><span class="hero__rating-num">4,9</span> <span>127 відгуків і 1-е місце серед стоматологій Ужгорода на top20.ua</span></p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 2. Напрямки -->
+  <Section id="napriamky" rec="R-003" class="sec sec--paper">
+    <div class="container">
+      <div class="sec__head">
+        <h2 class="sec__title">Що вас турбує</h2>
+        <p class="sec__lead">Оберіть свою ситуацію: підкажемо напрямок і лікаря. Записуємо телефоном у зручне вам відділення.</p>
+      </div>
+      <div class="sits">
+        {situations.map((s) => (
+          <article class={`sit sit--${s.size}`}>
+            <h3 class="sit__title">{s.title}</h3>
+            <ul class="sit__list">
+              {s.items.map((it) => (
+                <li class="dir">
+                  <p class="dir__name">{it.name}</p>
+                  <p class="dir__what">{it.what}</p>
+                  {"doctor" in it && it.doctor && <p class="dir__doc">Лікар: {it.doctor}</p>}
+                  <FutureLink note={note} class="dir__more">Детальніше</FutureLink>
+                </li>
+              ))}
+            </ul>
+            <CallButton variant="ghost" class="sit__call" />
+          </article>
+        ))}
+      </div>
+      <a class="kidsrow" href="#kids-dent">
+        <span class="kidsrow__label">Дитина</span>
+        <span class="kidsrow__text">Дитяча стоматологія Kids Dent: перший візит без страху</span>
+      </a>
+    </div>
+  </Section>
+
+  <!-- 3. Складні випадки -->
+  <Section id="skladni-vypadky" rec="R-004" class="sec sec--night">
+    <div class="container case">
+      <div class="case__who">
+        <h2 class="sec__title">Складні випадки</h2>
+        <p class="case__name">Руденко Михайло Юрійович</p>
+        <p class="case__role">головний лікар AmoDent</p>
+        <p class="case__text">Вузькопрофільні спеціалісти AmoDent працюють на чолі з головним лікарем. Його напрямок — тотальна реабілітація та протезування у складних випадках.</p>
+        <CallButton class="case__call" />
+      </div>
+      <div class="protocol">
+        <h3 class="protocol__title">Кейс: тотальна реабілітація верхньої щелепи</h3>
+        <dl class="protocol__list">
+          <div><dt>Лікар</dt><dd>Руденко М.&nbsp;Ю., головний лікар</dd></div>
+          <div><dt>Лабораторія</dt><dd>@total_lab</dd></div>
+          <div><dt>Результат</dt><dd>Трансформація усмішки, фото до і після</dd></div>
+          <div><dt>Опубліковано</dt><dd><time datetime="2026-11-26">26 листопада 2026</time></dd></div>
+        </dl>
+        <div class="protocol__actions">
+          <a class="link" href={instagram} target="_blank" rel="noopener">Дивитися до і після в Instagram<span class="visually-hidden"> (нова вкладка)</span></a>
+          <FutureLink note={note}>Усі кейси</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. Лікарі -->
+  <Section id="likari" rec="R-004" class="sec sec--paper">
+    <div class="container">
+      <div class="sec__head">
+        <h2 class="sec__title">Лікарі</h2>
+        <p class="sec__lead">Кожен напрямок веде свій спеціаліст. Як вони працюють, лікарі розповідають у відео клініки.</p>
+      </div>
+      <ul class="roster">
+        {doctors.map((d, i) => (
+          <li class:list={["roster__item", { "roster__item--lead": i === 0 }]}>
+            <h3 class="roster__name">{d.name}</h3>
+            <p class="roster__role">{d.role}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="sec__actions">
+        <a class="link" href={instagram} target="_blank" rel="noopener">Лікарі у відео в Instagram<span class="visually-hidden"> (нова вкладка)</span></a>
+        <FutureLink note={note}>Усі лікарі</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. Kids Dent -->
+  <Section id="kids-dent" rec="R-005" class="sec sec--ember">
+    <div class="container kids">
+      <h2 class="kids__title">Kids Dent</h2>
+      <div class="kids__body">
+        <p class="kids__lead">Перший візит дитини до стоматолога</p>
+        <p>Дитячий напрямок AmoDent. Дитячий лікар Наталя Валеріївна розповідає у відео, як проходить перше знайомство з кабінетом. У відгуках пацієнти відзначають комфорт для тих, хто боїться.</p>
+        <p class="kids__note">В якому відділенні приймають дітей і коли, підкажуть телефоном.</p>
+        <div class="kids__actions">
+          <CallButton variant="ink" />
+          <a class="btn btn--ghost" href={instagram} target="_blank" rel="noopener">Kids Dent в Instagram<span class="visually-hidden"> (нова вкладка)</span></a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. Рейтинг -->
+  <Section id="reitynh" rec="R-006" class="sec sec--mist">
+    <div class="container rate">
+      <h2 class="sec__title rate__title">Що кажуть пацієнти</h2>
+      <p class="rate__figure"><span class="rate__num">4,9</span><span class="visually-hidden"> з 5</span></p>
+      <div class="rate__facts">
+        <p class="rate__main">127 відгуків і 1-е місце серед стоматологій Ужгорода в рейтингу top20.ua</p>
+        <p>Обслуговування, ціна і якість оцінені по 4,9; 98% оцінок «Відмінно».</p>
+        <p class="rate__google">У Google: Оноківська, 16 — 5,0, понад 100 відгуків; Капушанська, 145Б — 5,0, понад 50 відгуків. За даними каталогу stomatology.in.ua.</p>
+      </div>
+      <div class="rate__motifs">
+        <h3 class="rate__sub">Про що пишуть найчастіше</h3>
+        <ul>{motifs.map((m) => <li>{m}</li>)}</ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. Відділення -->
+  <Section id="viddilennia" rec="R-001" class="sec sec--paper">
+    <div class="container">
+      <div class="sec__head">
+        <h2 class="sec__title">Відділення</h2>
+        <p class="sec__lead">Три адреси в різних районах Ужгорода. У неділю працює відділення на Затишній, у понеділок воно зачинене.</p>
+      </div>
+      <ul class="branches">
+        {branches.map((b) => (
+          <li class="branch" data-branch={b.id}>
+            <div class="branch__sign">
+              <h3 class="branch__street">{b.street}, {b.house}</h3>
+              <p class="branch__addr">{b.addressLine}{b.district === "Шахта" && <>, район Шахта</>}</p>
+            </div>
+            <div class="branch__time">
+              <p class="status status--light" data-status={b.id}>{b.scheduleText}</p>
+              <p class="branch__plan">{b.scheduleText}</p>
+              <Week week={b.week} labels nowline class="week--mini" />
+            </div>
+            <div class="branch__act">
+              <a class="branch__phone" href={`tel:${b.phone}`}>{b.phoneDisplay}</a>
+              <div class="branch__btns">
+                <a class="btn btn--primary" href={`tel:${b.phone}`}><Icon name="phone" size={20} /><span>Подзвонити<span class="visually-hidden">: {b.street}, {b.house}</span></span></a>
+                <a class="btn btn--ghost" href={b.mapUrl} target="_blank" rel="noopener"><Icon name="map" size={20} /><span>Маршрут<span class="visually-hidden">: {b.addressLine}, Google Maps, нова вкладка</span></span></a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="branches__note">Графік у святкові дні уточнюйте телефоном. Написати можна в <a class="link" href={instagram} target="_blank" rel="noopener">Instagram Direct<span class="visually-hidden"> (нова вкладка)</span></a>.</p>
+    </div>
+  </Section>
+
+  <CallMenu />
+  <div class="bottombar" data-bottombar>
+    <CallButton class="bottombar__call" rec="R-002" />
+    <a class="btn btn--ghost bottombar__dm" href={instagram} target="_blank" rel="noopener">Direct<span class="visually-hidden"> в Instagram, нова вкладка</span></a>
+  </div>
+
+  <Footer slot="footer" />
+  <script type="application/json" id="branch-data" set:html={JSON.stringify({ branches: branchData, dayStart: DAY_START, dayEnd: DAY_END })} />
+</Base>
+
+<script>
+  import "../scripts/schedule.ts";
+  import "../scripts/call-menu.ts";
+</script>

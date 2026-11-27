@@ -1,0 +1,9 @@
+---
+// Opens the branch list (CallMenu). Without JS it is an anchor to #viddilennia.
+import Icon from "./Icon.astro";
+interface Props { variant?: "primary" | "ghost" | "icon" | "ink"; label?: string; class?: string; rec?: string; }
+const { variant = "primary", label = "Подзвонити", class: cls, rec } = Astro.props;
+---
+<a href="#viddilennia" class:list={["btn", `btn--${variant}`, cls]} data-call-trigger data-rec={rec}>
+  {variant === "icon" ? (<><Icon name="phone" /><span class="visually-hidden">{label}</span></>) : (<><Icon name="phone" size={20} /><span>{label}</span></>)}
+</a>

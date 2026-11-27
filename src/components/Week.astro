@@ -1,0 +1,21 @@
+---
+// One branch's week: 7 day cells with a bar of opening hours (window DAY_START–DAY_END).
+// Bars are static (no JS needed); JS only highlights today and moves the now line.
+import { days, DAY_START, DAY_END, short, type Day } from "../data/clinic";
+interface Props { week: readonly Day[]; labels?: boolean; nowline?: boolean; class?: string; }
+const { week, labels = false, nowline = false, class: cls } = Astro.props;
+const span = DAY_END - DAY_START;
+const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
+---
+<div class:list={["week", cls]} data-week aria-hidden="true">
+  {week.map((d, i) => (
+    <div class="week__day" data-day={i}>
+      {labels && <span class="week__label">{days[i]}</span>}
+      <span class="week__track">
+        {d && <span class="week__bar" style={`left:${pct((d[0] - DAY_START) / span)};width:${pct((d[1] - d[0]) / span)};--i:${i}`}></span>}
+      </span>
+      <span class="week__hours">{d ? `${short(d[0])}–${short(d[1])}` : (labels ? "—" : "вихідний")}</span>
+    </div>
+  ))}
+  {nowline && <span class="nowline" data-now="week"><span class="nowline__rail"></span></span>}
+</div>

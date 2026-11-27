@@ -1,0 +1,25 @@
+---
+// Branch list for the call buttons (header, bottom bar, sections). Enhanced by scripts/call-menu.ts.
+import { branches } from "../data/clinic";
+import Icon from "./Icon.astro";
+---
+<div id="call-menu" class="callmenu" role="dialog" aria-modal="false" aria-labelledby="call-menu-title" hidden>
+  <div class="callmenu__head">
+    <p id="call-menu-title" class="callmenu__title">Куди дзвонити</p>
+    <button type="button" class="callmenu__close" data-call-close>
+      <Icon name="close" /><span class="visually-hidden">Закрити</span>
+    </button>
+  </div>
+  <ul class="callmenu__list">
+    {branches.map((b) => (
+      <li class="callmenu__item">
+        <a class="callmenu__link" href={`tel:${b.phone}`}>
+          <span class="callmenu__street">{b.street}, {b.house}</span>
+          <span class="callmenu__status" data-status={b.id}>{b.scheduleText}</span>
+          <span class="callmenu__phone">{b.phoneDisplay}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="callmenu__note">Графік у святкові дні уточнюйте телефоном.</p>
+</div>

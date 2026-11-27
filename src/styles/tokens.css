@@ -1,0 +1,69 @@
+/* Hallmark · shape: schedule-led network page · genre: modern-minimal · theme: custom · job: book · idea: "Тиждень AmoDent: сайт — живе розклад мережі з трьох відділень, у будь-який момент видно, що відчинено зараз, хто лікує і куди дзвонити" · vibe: "спокійна ясність, нічний синій, жаринний акцент"
+ * paper: #EEF2F5 · accent: #E2573A · display: Geologica · body: IBM Plex Sans · hero: night-blue full-bleed, slanted H1, then the live week of three branches with a now line and call buttons · nav: sticky bar, logo left, five anchors, call button with branch list · footer: compact night-blue, branches with phones, socials, future pages · imagery: none · signature: the ember now-line running through the week of three branches
+ * axes: light-mist/geometric-slanted/ember · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: imagery, no usable client photos — typographic compositions (schedule, case protocol, name roster, big 4,9) stand in, every photo slot links to the real Instagram */
+/* Client design tokens from design/concept.md (veon-concept). One system only. */
+:root {
+  /* palette (concept.md, «Палитра») */
+  --c-night: #0F1D36;
+  --c-blue: #2A4F86;
+  --c-mist: #DCE3EA;
+  --c-paper: #EEF2F5;
+  --c-ember: #E2573A;
+  --c-ember-hover: #F07A5E;
+  --c-slate: #4A5C76;
+  --c-haze: #9FB0C8;
+  --c-line-light: rgb(15 29 54 / 0.14);
+  --c-line-dark: rgb(220 227 234 / 0.16);
+  --c-bar-dark: rgb(159 176 200 / 0.38);
+  --c-bar-light: rgb(42 79 134 / 0.28);
+  --c-cell-today-dark: rgb(220 227 234 / 0.07);
+  --c-cell-today-light: rgb(42 79 134 / 0.07);
+  --c-scrim: rgb(15 29 54 / 0.4);
+
+  /* base names used by global.css */
+  --color-bg: var(--c-paper);
+  --color-text: var(--c-night);
+  --color-accent: var(--c-blue);
+
+  /* type */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-21: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-28: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
+  --fs-44: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --fs-72: clamp(2.125rem, 1.2rem + 3.6vw, 4.5rem);
+  --fs-figure: clamp(6.5rem, 4rem + 9vw, 10rem);
+  --slant: "slnt" -8;
+
+  /* space (step 8) */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+  --s-7: 10rem;
+  --section-y: clamp(4rem, 2.6rem + 5vw, 6.5rem);
+  --space: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --container: 1320px;
+  --gutter: 1.5rem;
+
+  /* shape */
+  --radius: 6px;
+  --radius-pill: 999px;
+  --header-h: 72px;
+  --tap: 48px;
+  --tap-sm: 44px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 150ms;
+  --dur-menu: 200ms;
+}
+@media (max-width: 899px) {
+  :root { --header-h: 64px; }
+}

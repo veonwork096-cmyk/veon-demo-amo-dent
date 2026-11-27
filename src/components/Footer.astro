@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/amodent-logo.webp";
+import FutureLink from "./FutureLink.astro";
+import { branches, instagram, facebook } from "../data/clinic";
+const note = "Розділ у розробці";
+const future = ["Усі напрямки", "Лікарі", "Кейси", "Про клініку"];
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="footer__logo" href="#start">
+        <Image src={logo} alt="AmoDent, на початок сторінки" width={56} height={56} densities={[1, 1.7]} loading="lazy" />
+      </a>
+      <p>Мережа стоматологічних клінік в Ужгороді.</p>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__title">Відділення</h2>
+      <ul>
+        {branches.map((b) => (
+          <li>
+            <span class="footer__street">{b.addressLine}</span>
+            <a class="footer__tel" href={`tel:${b.phone}`}>{b.phoneDisplay}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__title">Соцмережі</h2>
+      <ul>
+        <li><a href={instagram} rel="noopener" target="_blank">Instagram<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+        <li><a href={facebook} rel="noopener" target="_blank">Facebook<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__title">Сторінки</h2>
+      <ul>
+        {future.map((f) => <li><FutureLink note={note}>{f}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__base">
+    <p>© 2026 AmoDent</p>
+    <FutureLink note={note}>Політика конфіденційності</FutureLink>
+  </div>
+</footer>
